@@ -19,10 +19,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+      - name: Accept Android licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.7'
+          gradle-version: '8.9'
       - name: Generate project
         env:
           APP_NAME: ${{ inputs.app_name }}
@@ -49,13 +50,13 @@ jobs:
             ICON='android:icon="@mipmap/ic_launcher"'
           fi
           printf 'pluginManagement{repositories{google();mavenCentral();gradlePluginPortal()}}\ndependencyResolutionManagement{repositories{google();mavenCentral()}}\ninclude ":app"\n' > settings.gradle
-          echo "plugins{id 'com.android.application' version '8.5.2' apply false}" > build.gradle
+          echo "plugins{id 'com.android.application' version '8.7.3' apply false}" > build.gradle
           cat > app/build.gradle <<EOF
           plugins { id 'com.android.application' }
           android {
             namespace '$PKG'
-            compileSdk 34
-            defaultConfig { applicationId '$PKG'; minSdk 21; targetSdk 34; versionCode 1; versionName '$VER' }
+            compileSdk 35
+            defaultConfig { applicationId '$PKG'; minSdk 21; targetSdk 35; versionCode 1; versionName '$VER' }
             compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
           }
           EOF
